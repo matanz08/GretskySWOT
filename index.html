@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foresight Tool 3: SWOT — Strategic Positioning Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500;600&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;1,6..12,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FBFBF9;
+  --surface: #FFFFFF;
+  --surface2: #F5F4F0;
+  --text: #18181B;
+  --text2: #52525B;
+  --text3: #A1A1AA;
+  --border: #E4E4E7;
+  --border2: #D4D4D8;
+
+  --str: #166534;
+  --str-bg: #F0FDF4;
+  --str-border: #BBF7D0;
+  --str-mid: #22C55E;
+
+  --wk: #9A3412;
+  --wk-bg: #FFF7ED;
+  --wk-border: #FED7AA;
+  --wk-mid: #F97316;
+
+  --op: #1E40AF;
+  --op-bg: #EFF6FF;
+  --op-border: #BFDBFE;
+  --op-mid: #3B82F6;
+
+  --th: #991B1B;
+  --th-bg: #FEF2F2;
+  --th-border: #FECACA;
+  --th-mid: #EF4444;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Nunito Sans', -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', 'Consolas', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── HEADER ─── */
+.header {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 3rem 2rem 2rem;
+}
+
+.tool-id {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--op-mid);
+  margin-bottom: 0.6rem;
+}
+
+.header h1 {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 0.6rem;
+}
+
+.header h1 em {
+  font-style: italic;
+  color: var(--text2);
+}
+
+.header .desc {
+  font-size: 1rem;
+  color: var(--text2);
+  max-width: 620px;
+  line-height: 1.75;
+}
+
+/* ─── SWOT GRID ─── */
+.swot-section {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 2rem 2.5rem;
+}
+
+.swot-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* Axis header row */
+.swot-axis-top {
+  display: grid;
+  grid-template-columns: 48px 1fr 1fr;
+}
+
+.swot-axis-corner {
+  background: var(--surface2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swot-axis-cell {
+  padding: 12px 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.swot-axis-cell h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 1px;
+}
+
+.swot-axis-cell p {
+  font-size: 0.7rem;
+  color: var(--text3);
+  font-style: italic;
+}
+
+.axis-helpful { border-right: 1px solid var(--border); }
+
+/* Main grid with side labels */
+.swot-body {
+  display: grid;
+  grid-template-columns: 48px 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.swot-side-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  padding: 12px 4px;
+}
+
+.swot-side-label span {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text2);
+  white-space: nowrap;
+}
+
+.swot-side-label small {
+  font-size: 0.58rem;
+  color: var(--text3);
+  display: block;
+  margin-top: 6px;
+  font-style: italic;
+  font-family: var(--font-body);
+}
+
+.swot-side-label:last-of-type {
+  border-bottom: none;
+}
+
+/* Quadrants */
+.swot-quad {
+  padding: 1.75rem 1.75rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.swot-quad:nth-child(2n) { border-right: none; }
+.swot-quad:nth-child(n+3) { border-bottom: none; }
+
+/* Large watermark letter */
+.swot-quad .watermark {
+  position: absolute;
+  right: 12px;
+  bottom: -8px;
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 400;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.swot-quad h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.swot-quad ul {
+  list-style: none;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.swot-quad li {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  padding: 6px 0;
+  border-bottom: 1px solid;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.swot-quad li:last-child { border-bottom: none; }
+
+.swot-quad li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+/* Colors */
+.sq-s { background: #F0FDF4; }
+.sq-s h2 { color: var(--str); }
+.sq-s li { color: #1a4a2e; border-color: #d1f0dc; }
+.sq-s li::before { background: var(--str-mid); }
+.sq-s .watermark { color: rgba(34,197,94,0.1); }
+
+.sq-w { background: #FFF7ED; }
+.sq-w h2 { color: var(--wk); }
+.sq-w li { color: #6b3210; border-color: #fde0be; }
+.sq-w li::before { background: var(--wk-mid); }
+.sq-w .watermark { color: rgba(249,115,22,0.1); }
+
+.sq-o { background: #EFF6FF; }
+.sq-o h2 { color: var(--op); }
+.sq-o li { color: #1e3a6e; border-color: #c8dcf8; }
+.sq-o li::before { background: var(--op-mid); }
+.sq-o .watermark { color: rgba(59,130,246,0.1); }
+
+.sq-t { background: #FEF2F2; }
+.sq-t h2 { color: var(--th); }
+.sq-t li { color: #6b1a1a; border-color: #f8caca; }
+.sq-t li::before { background: var(--th-mid); }
+.sq-t .watermark { color: rgba(239,68,68,0.1); }
+
+/* ─── TOWS SECTION ─── */
+.tows-section {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 2rem 3rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 0.5rem;
+}
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 400;
+}
+
+.section-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.section-desc {
+  font-size: 0.92rem;
+  color: var(--text2);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  max-width: 680px;
+}
+
+/* Tabs */
+.tows-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.tows-tab {
+  padding: 10px 22px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  border: none;
+  background: var(--surface);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.15s;
+  border-right: 1px solid var(--border);
+}
+
+.tows-tab:last-child { border-right: none; }
+.tows-tab:hover { background: var(--surface2); }
+.tows-tab.on { background: var(--text); color: white; }
+
+.tows-panel { display: none; }
+.tows-panel.vis { display: block; }
+
+.tows-type-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 1rem;
+}
+
+/* TOWS cards */
+.tows-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.tows-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.4rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tows-card:hover {
+  border-color: var(--border2);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.tows-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tows-num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text3);
+  min-width: 36px;
+}
+
+.tows-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.tows-detail {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text2);
+  line-height: 1.75;
+  display: none;
+}
+
+.tows-card.open .tows-detail { display: block; }
+
+.tows-hint {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text3);
+  margin-top: 6px;
+}
+
+.tows-card.open .tows-hint { display: none; }
+
+/* ─── DEPENDENCIES ─── */
+.deps-section {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 2rem 3rem;
+}
+
+.deps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 2.5rem;
+}
+
+.dep-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.4rem 1.5rem;
+  position: relative;
+}
+
+.dep-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 10px 10px 0 0;
+  background: var(--op-mid);
+}
+
+.dep-card h3 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--op);
+}
+
+.dep-card p {
+  font-size: 0.82rem;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+/* ─── SECOND-ORDER EFFECTS ─── */
+.effects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.effect-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
+  border-left: 4px solid var(--text3);
+}
+
+.effect-card h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.effect-path {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+
+.effect-card p {
+  font-size: 0.8rem;
+  color: var(--text2);
+  line-height: 1.65;
+}
+
+.effect-card:nth-child(1) { border-left-color: var(--str-mid); }
+.effect-card:nth-child(1) h3 { color: var(--str); }
+.effect-card:nth-child(2) { border-left-color: var(--op-mid); }
+.effect-card:nth-child(2) h3 { color: var(--op); }
+.effect-card:nth-child(3) { border-left-color: var(--th-mid); }
+.effect-card:nth-child(3) h3 { color: var(--th); }
+
+/* ─── FOOTER ─── */
+.footer {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text3);
+  font-family: var(--font-mono);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 860px) {
+  .header h1 { font-size: 2rem; }
+  .swot-axis-top { grid-template-columns: 1fr 1fr; }
+  .swot-axis-corner { display: none; }
+  .swot-body { grid-template-columns: 1fr 1fr; }
+  .swot-side-label { display: none; }
+  .deps-grid { grid-template-columns: 1fr; }
+  .effects-grid { grid-template-columns: 1fr; }
+  .tows-tabs { flex-wrap: wrap; }
+  .header, .swot-section, .tows-section, .deps-section { padding-left: 1rem; padding-right: 1rem; }
+  .swot-quad { padding: 1.25rem; }
+  .swot-quad .watermark { font-size: 5rem; }
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.swot-quad { animation: fadeUp 0.5s ease both; }
+.swot-quad:nth-child(1) { animation-delay: 0.05s; }
+.swot-quad:nth-child(2) { animation-delay: 0.12s; }
+.swot-quad:nth-child(3) { animation-delay: 0.19s; }
+.swot-quad:nth-child(4) { animation-delay: 0.26s; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="tool-id">Foresight Tool 3 — Strategic Positioning Map</div>
+  <h1>SWOT Analysis: <em>Where You Stand</em></h1>
+  <p class="desc">Your strategic position as an emerging legal-economics-AI thinker. Honest assessment of strengths, weaknesses, opportunities, and threats — with 20 TOWS strategic moves and critical dependencies.</p>
+</div>
+
+<!-- SWOT GRID -->
+<div class="swot-section">
+  <div class="swot-frame">
+    <!-- Top axis: Helpful / Harmful -->
+    <div class="swot-axis-top">
+      <div class="swot-axis-corner"></div>
+      <div class="swot-axis-cell axis-helpful">
+        <h3>Helpful</h3>
+        <p>to achieving the objective</p>
+      </div>
+      <div class="swot-axis-cell">
+        <h3>Harmful</h3>
+        <p>to achieving the objective</p>
+      </div>
+    </div>
+
+    <!-- Body: Side labels + 4 quadrants -->
+    <div class="swot-body">
+      <!-- Internal label -->
+      <div class="swot-side-label" style="grid-row: 1;">
+        <span>Internal origin</span>
+        <small>attributes of you</small>
+      </div>
+
+      <!-- Strengths -->
+      <div class="swot-quad sq-s">
+        <div class="watermark">S</div>
+        <h2>Strengths</h2>
+        <ul>
+          <li>Interdisciplinary foundation (economics + political science + legal studies)</li>
+          <li>Game theory and strategic reasoning aptitude — directly transferable to legal strategy</li>
+          <li>AI awareness at a formative career stage, ahead of most peers</li>
+          <li>Analytical rigor from economics training — quantitative edge in a qualitative profession</li>
+          <li>Early-stage flexibility — maximum optionality to shape career trajectory</li>
+        </ul>
+      </div>
+
+      <!-- Weaknesses -->
+      <div class="swot-quad sq-w">
+        <div class="watermark">W</div>
+        <h2>Weaknesses</h2>
+        <ul>
+          <li>No professional legal experience yet — untested in practice environments</li>
+          <li>No institutional network in legal industry — starting from zero</li>
+          <li>No J.D. credential — required for most target career paths</li>
+          <li>Limited exposure to legal practice realities — theory vs. practice gap</li>
+          <li>Untested under BigLaw / elite work demands — stamina and culture fit unknown</li>
+        </ul>
+      </div>
+
+      <!-- External label -->
+      <div class="swot-side-label" style="grid-row: 2;">
+        <span>External origin</span>
+        <small>attributes of the environment</small>
+      </div>
+
+      <!-- Opportunities -->
+      <div class="swot-quad sq-o">
+        <div class="watermark">O</div>
+        <h2>Opportunities</h2>
+        <ul>
+          <li>AI governance is a new field with few qualified people — early-mover advantage</li>
+          <li>Law + economics + technology convergence creating rare, high-value niches</li>
+          <li>Regulatory complexity exploding globally — 741 state AI bills, EU AI Act</li>
+          <li>Firms aggressively investing in AI practice groups — need interdisciplinary talent</li>
+          <li>Legal tech startups value interdisciplinary founders and advisors</li>
+        </ul>
+      </div>
+
+      <!-- Threats -->
+      <div class="swot-quad sq-t">
+        <div class="watermark">T</div>
+        <h2>Threats</h2>
+        <ul>
+          <li>Hyper-competitive law school admissions — applicants up 33%, LSAT scores rising</li>
+          <li>AI automation of entry-level legal tasks eroding traditional training pipeline</li>
+          <li>Credential inflation narrowing elite pathways — T14-or-bust intensifying</li>
+          <li>Economic downturn risk at career entry point — timing you can't control</li>
+          <li>Faster practitioners may claim AI-law niche before you arrive</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOWS -->
+<div class="tows-section">
+  <div class="section-head"><h2>TOWS Strategic Moves</h2></div>
+  <p class="section-desc">20 strategic moves generated by crossing internal factors with external conditions. Each quadrant represents a different strategic posture — from aggressive plays to survival contingencies. Click any move to expand.</p>
+
+  <div class="tows-tabs">
+    <button class="tows-tab on" onclick="showTows('so',this)">SO &middot; Aggressive</button>
+    <button class="tows-tab" onclick="showTows('wo',this)">WO &middot; Developmental</button>
+    <button class="tows-tab" onclick="showTows('st',this)">ST &middot; Defensive</button>
+    <button class="tows-tab" onclick="showTows('wt',this)">WT &middot; Survival</button>
+  </div>
+
+  <div id="tows-container"></div>
+</div>
+
+<!-- DEPENDENCIES & EFFECTS -->
+<div class="deps-section">
+  <div class="section-head"><h2>Critical Dependencies</h2></div>
+  <p class="section-desc">Three pillars your positioning depends on. If any one weakens, the entire strategy needs recalibration.</p>
+  <div class="deps-grid" id="deps-grid"></div>
+
+  <div class="section-head"><h2>Second-Order Effects</h2></div>
+  <p class="section-desc">What pursuing each major path triggers downstream. These compound effects shape the long game.</p>
+  <div class="effects-grid" id="effects-grid"></div>
+</div>
+
+<div class="footer">
+  <span>Strategic Foresight Engine — SWOT &amp; Strategic Positioning</span>
+  <span>Generated April 2026</span>
+</div>
+
+<script>
+const towsData = {
+  so: {
+    label: "Strengths × Opportunities — aggressive plays",
+    items: [
+      { num:"SO-1", title:"Secure a paralegal/legal assistant role at a mid-to-large law firm", detail:"Your legal experience at Kenneth Vercammen and incoming role at Columbia Bank's Office of General Counsel demonstrate real practice exposure. Securing a paralegal or legal assistant position at a mid-to-large firm (Am Law 200) adds elite institutional experience to your profile, exposes you to sophisticated legal workflows, and gives you insider knowledge of how BigLaw actually operates — invaluable for law school applications and career positioning." },
+      { num:"SO-2", title:"Target T14 law schools with AI law clinics and tech policy centers", detail:"Stanford, MIT/Harvard, Georgetown, NYU all have emerging AI governance programs. Your interdisciplinary background is exactly what these programs recruit. Apply to schools where you can specialize early and build relationships with faculty who work on AI governance." },
+      { num:"SO-3", title:"Seek summer roles at AI governance organizations", detail:"GovAI offers research fellowships, the DC Summer Fellowship is designed for early-career people transitioning into AI governance. Your econ + polisci background gives you an edge over pure law applicants who lack the quantitative reasoning." },
+      { num:"SO-4", title:"Build AI literacy hands-on: use Harvey, CoCounsel, Claude for legal research", detail:"Most law students will encounter AI tools for the first time in law school. If you arrive already fluent — able to critically evaluate AI outputs, not just use them — you're 2 years ahead. Practical AI literacy is the strongest near-term differentiator available." },
+      { num:"SO-5", title:"Leverage your law review founding and legal experience as differentiators", detail:"Founding Seton Hall's first Undergraduate Law Review + real legal practice experience + Bloomberg certifications + strong LSAT = a standout application. Most applicants have internships — few have founded institutional publications or supervised law clerks. These signal leadership and initiative that admissions committees remember." }
+    ]
+  },
+  wo: {
+    label: "Weaknesses × Opportunities — developmental plays",
+    items: [
+      { num:"WO-1", title:"Intern at a law firm with an AI practice group", detail:"Compensates for lack of legal practice exposure while connecting to the highest-growth area. Even a paralegal or research role at a firm like Wilson Sonsini, Cooley, or Latham gives you insider perspective on how legal work actually operates." },
+      { num:"WO-2", title:"Attend legal tech conferences as a student participant", detail:"Legalweek, ILTACON, and CLOC events welcome students. These conferences are where the network forms. Being visible early in a small community pays compounding dividends — the AI governance field is only ~3,000 active practitioners." },
+      { num:"WO-3", title:"Take a technical AI course to build genuine technical literacy", detail:"Not a full CS degree — but one rigorous course in ML fundamentals transforms 'I'm interested in AI' into 'I understand how these systems work.' This separates you from 95% of legal-AI commentators who can discuss policy but can't explain a transformer." },
+      { num:"WO-4", title:"Write for legal tech publications while still in undergrad", detail:"Above the Law, Artificial Lawyer, and the National Law Review all publish guest contributions. An undergrad writing credibly about AI governance is memorable and builds your public intellectual profile before you have institutional credentials." },
+      { num:"WO-5", title:"Connect with law professors who work on AI and technology policy", detail:"These professors are potential letter writers, mentors, and collaborators. Reach out to 3-5 at your target law schools now with genuine engagement with their research. A cold email that references their specific work opens doors." }
+    ]
+  },
+  st: {
+    label: "Strengths × Threats — defensive plays",
+    items: [
+      { num:"ST-1", title:"Use analytical edge to maximize LSAT score in a hyper-competitive cycle", detail:"In a cycle with applicants up 33%, LSAT score matters more than ever. Your quantitative training gives you an inherent advantage in the logical reasoning sections. Invest 4-6 months of serious preparation — this is the highest-ROI pre-law activity, period." },
+      { num:"ST-2", title:"Build skills that can't be automated: strategic synthesis, client advisory, persuasion", detail:"AI threatens routine legal tasks. Your game theory and strategic reasoning skills are precisely the type that AI augments rather than replaces. Double down on these — they're your moat against the automation wave hitting entry-level legal work." },
+      { num:"ST-3", title:"Maintain multiple career path options through law school years", detail:"Don't commit to BigLaw alone. Keep policy, academia, and in-house options live by pursuing diverse summer experiences. If an economic downturn hits at graduation, you need credible alternatives. Optionality is your insurance policy." },
+      { num:"ST-4", title:"Enter the AI-law space from the analytical side, not the technical side", detail:"If others are racing to claim the AI-law niche through coding skills, compete on reasoning quality instead. The best legal strategists in AI governance won't be the best coders — they'll be the best thinkers about incentive structures and institutional design." },
+      { num:"ST-5", title:"Apply early decision to maximize chances in the competitive cycle", detail:"The 2026-2027 cycle will likely be as competitive as 2025-2026. Early decision at a target T14 school trades optionality for certainty — worth considering if you have a clear top choice and the LSAT score to match." }
+    ]
+  },
+  wt: {
+    label: "Weaknesses × Threats — survival plays",
+    items: [
+      { num:"WT-1", title:"Have a credible T14-alternative strategy", detail:"If you don't get into a T14, is law school still the right move? The economics of a lower-ranked J.D. in an AI-disrupted market are questionable. Policy roles, AI governance positions, and consulting may offer better risk-adjusted returns from outside the T14." },
+      { num:"WT-2", title:"Build a financial cushion for law school debt management", detail:"Average cost of attendance is ~$82K/year. If economic conditions deteriorate during law school, you need options. Scholarship maximization, living expense planning, and debt strategy start now — before you commit to $250K+ of borrowing." },
+      { num:"WT-3", title:"Develop a personal brand before institutional affiliation", detail:"If credential inflation makes the J.D. less differentiating, a visible intellectual identity becomes more important. Start writing, speaking, and publishing now — before you have institutional backing. The brand compounds independently of credentials." },
+      { num:"WT-4", title:"Study career trajectories of people who entered law during prior disruptions", detail:"The 2008-2012 legal market contraction created lasting effects on that generation. Understanding how earlier cohorts navigated downturn entry helps you prepare contingency plans and avoid repeating their mistakes." },
+      { num:"WT-5", title:"Build transferable skills that work outside the legal profession entirely", detail:"Strategic reasoning, quantitative analysis, and communication are valuable in consulting, policy, tech strategy, and finance. If the legal path closes or narrows unexpectedly, these skills open doors elsewhere without starting over." }
+    ]
+  }
+};
+
+const deps = [
+  { title:"Skills: AI literacy + legal reasoning + strategic synthesis", desc:"Without all three, you're competing in a single dimension against specialists. The combination is the moat. If any one atrophies — if you stop building AI literacy, or neglect legal fundamentals, or don't develop strategic communication — the entire positioning weakens." },
+  { title:"Institutions: T14 law school + federal clerkship placement", desc:"The credential loop requires institutional gatekeepers. Your strategy depends on gaining entry to these institutions. Failure at the T14 admission stage requires a fundamentally different career architecture — one that can still work, but looks very different." },
+  { title:"Networks: Legal-tech community + academic mentors + practitioners", desc:"Knowledge without relationships is inert. The AI governance field is small enough right now (~3,000 active practitioners) that you can know a meaningful percentage of the key players within 3-5 years. But you have to start building now — the network compounds." }
+];
+
+const effects = [
+  { path:"BigLaw path", title:"Revenue pressure shapes identity", desc:"Pursuing BigLaw creates a gravitational pull toward billable hours and client service that can crowd out intellectual development. The second-order effect: you become an excellent lawyer but may lose the interdisciplinary edge that makes you distinctive. Counter this by protecting time for writing and thought leadership." },
+  { path:"Policy/academic path", title:"Influence without financial leverage", desc:"Pursuing academia or policy maximizes intellectual freedom and potential influence but limits financial independence and institutional power. The second-order effect: you shape thinking but may lack the practitioner credibility that makes your ideas actionable. Counter this with practice-oriented engagement." },
+  { path:"In-house/tech path", title:"Speed advantage, network trade-off", desc:"Pursuing in-house or tech legal roles puts you at the frontier of AI governance implementation but may limit your exposure to the elite legal networks that amplify influence. The second-order effect: practical expertise without institutional prestige. Counter this by maintaining publishing and conference presence." }
+];
+
+let currentTows = 'so';
+
+function renderTows(key) {
+  const data = towsData[key];
+  const container = document.getElementById('tows-container');
+  container.innerHTML = `
+    <div class="tows-type-label">${data.label}</div>
+    <div class="tows-grid">
+      ${data.items.map(item => `
+        <div class="tows-card" onclick="this.classList.toggle('open')">
+          <div class="tows-card-header">
+            <span class="tows-num">${item.num}</span>
+            <span class="tows-title">${item.title}</span>
+          </div>
+          <div class="tows-hint">click to expand →</div>
+          <div class="tows-detail">${item.detail}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function showTows(key, btn) {
+  document.querySelectorAll('.tows-tab').forEach(t => t.classList.remove('on'));
+  btn.classList.add('on');
+  currentTows = key;
+  renderTows(key);
+}
+
+function renderDeps() {
+  document.getElementById('deps-grid').innerHTML = deps.map(d => `
+    <div class="dep-card">
+      <h3>${d.title}</h3>
+      <p>${d.desc}</p>
+    </div>
+  `).join('');
+}
+
+function renderEffects() {
+  document.getElementById('effects-grid').innerHTML = effects.map(e => `
+    <div class="effect-card">
+      <div class="effect-path">${e.path}</div>
+      <h3>${e.title}</h3>
+      <p>${e.desc}</p>
+    </div>
+  `).join('');
+}
+
+renderTows('so');
+renderDeps();
+renderEffects();
+</script>
+</body>
+</html>
